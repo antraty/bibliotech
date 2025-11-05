@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/club_message.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/custom_bootstrap.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque Numérique Malagasy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    {% include 'biblio/header.html' %}
+
+<div class="container py-4">
+    <h2>💬 Club : {{ club.nom }}</h2>
+    <p><strong>Livre associé :</strong> {{ club.livre }}</p>
+
+    <!-- Bouton pour ouvrir Jitsi dans un nouvel onglet -->
+    <button class="btn btn-info mb-3" onclick="startJitsiVideo()">📹 Appel vidéo (nouvel onglet)</button>
+
+    <div id="messages-container" class="border rounded p-3 mb-3" style="height:350px; overflow-y:auto; background:#f9f9f9;">
+        <!-- Messages AJAX ici -->
+    </div>
+    <form id="send-message-form" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="text" id="msg-input" name="message" class="form-control" placeholder="Votre message..." autocomplete="off" required>
+        <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+</div>
+
+<a href="{% url 'home' %}" class="home-button">
+    <i class="fas fa-arrow-left"></i> Accueil
+</a>
+{% include 'biblio/footer.html' %}
+
+<script>
+// Génère un identifiant de room "propre" (sans accents, espaces, caractères spéciaux)
+function normalizeRoomName(str) {
+    // remplace les caractères accentués, espaces, etc.
+    return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, "_")
+        .replace(/[^a-zA-Z0-9_]/g, "")
+        .toLowerCase();
+}
+
+// On privilégie l'id club pour l'unicité et la simplicité
+const jitsiRoom = "club_{{ club.id }}";
+function startJitsiVideo() {
+    window.open('https://meet.jit.si/' + jitsiRoom, '_blank');
+}
+
+/* Messagerie AJAX */
+const clubId = "{{ club.id }}";
+const messagesUrl = "{% url 'api_club_messages' club.id %}";
+const sendUrl = "{% url 'api_send_club_message' club.id %}";
+const csrfToken = '{{ csrf_token }}';
+
+function renderMessages(messages) {
+    const container = document.getElementById('messages-container');
+    container.innerHTML = "";
+    messages.forEach(msg => {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = "mb-2 d-flex " + (msg.is_me ? "justify-content-end" : "justify-content-start");
+        msgDiv.innerHTML = `
+            <div style="max-width:75%;padding:8px 12px;border-radius:12px;
+                background:${msg.is_me ? '#d2f1ff' : '#eee'};
+                margin-bottom:4px;${msg.is_me ? 'text-align:right;align-items:flex-end' : ''}">
+                <span class="fw-bold">${msg.auteur}</span><br>
+                ${msg.texte} <br>
+                <span class="text-muted small">${msg.date}</span>
+            </div>
+        `;
+        container.appendChild(msgDiv);
+    });
+    container.scrollTop = container.scrollHeight;
+}
+
+function fetchMessages() {
+    fetch(messagesUrl)
+        .then(resp => resp.json())
+        .then(data => renderMessages(data.messages));
+}
+
+document.getElementById('send-message-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const input = document.getElementById('msg-input');
+    const formData = new FormData();
+    formData.append('texte', input.value);
+    fetch(sendUrl, {
+        method: "POST",
+        headers: {'X-CSRFToken': csrfToken},
+        body: formData
+    })
+    .then(resp => resp.json())
+    .then(data => {
+        if(!data.error) {
+            input.value = '';
+            fetchMessages(); // Rafraîchir après envoi
+        }
+    });
+});
+
+// Polling régulier
+setInterval(fetchMessages, 2500);
+fetchMessages(); // Initial
+</script>
+
+</body>
+</html>

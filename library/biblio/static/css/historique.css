@@ -1,0 +1,176 @@
+/* ====== HISTORIQUE DE LECTURE & AUDIO ====== */
+
+.historique-section {
+    max-width: 950px;
+    margin: 2.5rem auto 2rem auto;
+    background: #fafdff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px rgba(48,107,149,0.09);
+    padding: 2.2rem 2rem 2rem 2rem;
+}
+
+.historique-section h2 {
+    font-size: 1.5rem;
+    color: #21507A;
+    font-weight: 800;
+    margin-bottom: 1.6rem;
+    letter-spacing: -1px;
+}
+
+.livres-historique h3 {
+    color: #1d6fa5;
+    margin-bottom: 1.2rem;
+    margin-top: 2.1rem;
+    font-size: 1.13rem;
+    font-weight: 700;
+}
+
+ul.livre {
+    display: flex;
+    overflow-x: auto;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 30px 0;
+    gap: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: #306B95 #fafdff;
+}
+
+ul.livre li {
+    min-width: 170px;
+    background-color: #e6f0fa;
+    border-radius: 13px;
+    box-shadow: 0 2px 10px rgba(48,107,149,0.08);
+    text-align: center;
+    padding: 18px 12px 15px 12px;
+    transition: box-shadow 0.19s, background 0.18s, transform 0.18s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+ul.livre li:hover {
+    background: #d4e2f1;
+    box-shadow: 0 4px 18px rgba(48,107,149,0.14);
+    transform: translateY(-1px) scale(1.027);
+}
+ul.livre a {
+    text-decoration: none;
+    color: #21507A;
+    display: block;
+    margin-bottom: 0.7rem;
+}
+ul.livre strong {
+    font-size: 1.09em;
+    color: #21507A;
+    font-weight: 600;
+}
+ul.livre span {
+    font-size: 0.86em;
+    color: #7f8c8d;
+}
+
+ul.livre img {
+    border-radius: 8px;
+    width: 110px;
+    height: 140px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 7px rgba(48,107,149,0.09);
+}
+
+/* ====== BTN-SUPPRIMER TRÈS DISCRET ====== */
+.btn-supprimer {
+    background: none;
+    color: #b6b6b6;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-size: 0.78em;
+    font-weight: 400;
+    transition: color 0.15s, background 0.18s, box-shadow 0.13s;
+    box-shadow: none;
+    opacity: 0.5;
+    outline: none;
+    text-decoration: underline dotted;
+}
+.btn-supprimer:hover, .btn-supprimer:focus {
+    background: #f8e7d5;
+    color: #e74c3c;
+    opacity: 0.9;
+    text-decoration: underline solid;
+}
+
+.message {
+    margin-top: 8px;
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 0.98em;
+}
+
+.historique-section button.btn-supprimer {
+    display: block;
+    margin: 1.2rem auto 0 auto;
+    padding: 7px 22px;
+    font-size: 0.92em;
+    background: none;
+    color: #b6b6b6;
+    border: none;
+    border-radius: 7px;
+    opacity: 0.6;
+    font-weight: 400;
+    box-shadow: none;
+    text-decoration: underline dotted;
+    transition: color 0.13s, background 0.13s, opacity 0.18s;
+}
+.historique-section button.btn-supprimer:hover,
+.historique-section button.btn-supprimer:focus {
+    color: #e74c3c;
+    background: #f8e7d5;
+    opacity: 1;
+    text-decoration: underline solid;
+}
+
+@media (max-width: 900px) {
+    .historique-section {
+        padding: 1.1rem 0.5rem 1.1rem 0.5rem;
+    }
+    ul.livre img { width: 78px; height: 105px; }
+    ul.livre li { min-width: 110px; padding: 13px 5px 8px 5px;}
+}
+
+@media (max-width: 600px) {
+    .historique-section { padding: 0.5rem 0.01rem; }
+    .livres-historique h3 { font-size: 1rem; }
+    ul.livre { gap: 8px; }
+    ul.livre img { width: 55px; height: 74px; }
+    ul.livre li { min-width: 85px; padding: 5px 1px 6px 1px;}
+    .btn-supprimer, .historique-section button.btn-supprimer { font-size: 0.7em; padding: 2px 5px;}
+}
+
+/* Accueil flottant */
+.home-button {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    background-color: #3498db;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(48,107,149,0.13);
+    transition: background 0.2s, transform 0.2s;
+    font-size: 1.1rem;
+}
+.home-button:hover {
+    background-color: #264f73;
+    transform: scale(1.08);
+}
+.home-button i { font-size: 1.2rem; }

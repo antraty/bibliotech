@@ -1,0 +1,38 @@
+ <aside class="books-sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fas fa-newspaper"></i> Catégories</h3>
+                <div class="filter-group">
+                    <div class="categories-list">
+                    <a href="{% url 'liste_article' %}"> <i class="fas fa-list-ul"></i> Tout</a>
+                    </div>
+                    {% for genre in genres %}
+                    <div class="categories-list">
+                        <a href="{% url 'article_par_genre' genre.id %}">
+                        {% if genre.type == "A la une" %}
+                            <i  class="fas fa-star"></i>
+                       {% elif genre.type == "Socio-Culturel" %}
+                <i class="fas fa-users"></i>
+                         {% elif genre.type == "International" %}
+                <i class="fas fa-globe-africa"></i>
+                         {% elif genre.type == "Economie" %}
+                      <i class="fas fa-chart-line"></i>
+                     {% elif genre.type == "Fait Divers" %}
+                <i class="fas fa-bolt"></i>
+                         {% elif genre.type == "Sport" %}
+                <i class="fas fa-running"></i>
+                        {% elif genre.type == "Politique" %}
+                <i class="fas fa-landmark"></i>
+                        {% else %}
+                <i class="fas fa-newspaper"></i>
+                         {% endif %}
+                    <p>{{ genre.type}}</p>
+                    </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a href="{% url 'home' %}" class="sidebar-home">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>            
+        </aside>

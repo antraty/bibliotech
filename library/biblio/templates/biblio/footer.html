@@ -1,0 +1,33 @@
+ {% load static %}
+ <footer class="bg-light py-4 mt-5">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>À propos</h5>
+                    <p>La Bibliothèque Numérique Malagasy a pour mission de rendre la lecture accessible à tous à travers Madagascar.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope"></i> contact@bibliomada.mg</p>
+                    <p><i class="fas fa-phone"></i> +261 34 00 000 00</p>
+                    <div>
+                        <a href="#" class="me-2"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Devenir partenaire</a></li>
+                        <li><a href="{% url 'faire_un_don' %}">Faire un don</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p class="mb-0">&copy; 2025 Bibliothèque Numérique Malagasy. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>

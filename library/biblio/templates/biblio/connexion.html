@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+
+<div class="auth-container">
+    <h2>Connexion</h2>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    {{ field.errors }}
+                    {% if field.help_text %}
+                        <span class="helptext">{{ field.help_text|safe }}</span>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <button type="submit">Se connecter</button>
+        
+        <p class="auth-link">Pas encore de compte ? <a href="{% url 'inscription' %}">S'inscrire</a></p>
+    </form>
+</div>
+{% endblock %}

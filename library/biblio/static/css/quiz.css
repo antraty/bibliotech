@@ -1,0 +1,52 @@
+body {
+    background-color: #f8f9fa; /* Couleur de fond légère */
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #306B95; /* Couleur du titre */
+}
+
+.question {
+    background-color: white; /* Fond blanc pour les questions */
+    border-radius: 8px; /* Coins arrondis */
+    padding: 20px; /* Espacement interne */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère */
+    margin-bottom: 20px; /* Espacement entre les questions */
+}
+
+.form-check {
+    margin-bottom: 10px; /* Espacement entre les choix de réponses */
+}
+
+.btn {
+    min-width: 120px; /* Largeur minimale pour les boutons */
+}
+
+.modal-content {
+    border-radius: 8px; /* Coins arrondis pour la modale */
+}
+
+.modal-header {
+    background-color: #306B95; /* Couleur d'arrière-plan de l'en-tête de la modale */
+    color: white; /* Couleur du texte de l'en-tête */
+}
+
+.modal-footer {
+    justify-content: space-between; /* Espacement entre les boutons de la modale */
+}
+
+@media (max-width: 768px) {
+    .question {
+        padding: 15px; /* Réduire l'espacement interne sur les petits écrans */
+    }
+
+    h1 {
+        font-size: 1.5rem; /* Réduire la taille du titre sur les petits écrans */
+    }
+
+    .btn {
+        width: 100%; /* Les boutons prennent toute la largeur sur les petits écrans */
+        margin-bottom: 10px; /* Espacement entre les boutons */
+    }
+}

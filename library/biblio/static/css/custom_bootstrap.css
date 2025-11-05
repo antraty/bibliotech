@@ -1,0 +1,296 @@
+/* Logo extra large */
+.logo-xl {
+    max-width: 220px;
+    width: 80%;
+}
+@media (max-width: 767px) {
+    .logo-xl {
+        max-width: 120px;
+        width: 70%;
+    }
+}
+
+/* Header style: fond bleu #4C6EF5 + texte blanc + espacement réduit entre éléments */
+header.bg-primary {
+    background-color: #4C6EF5 !important; /* bleu */
+    color: #fff !important; /* texte blanc */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem; /* espacement général */
+    width: 100%;
+    padding: 0 0.7rem;
+}
+
+.header-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* réduit l'espace entre logo et titre */
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+}
+
+.header-title {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #fff !important; /* texte blanc */
+    margin: 0;
+    padding: 0;
+}
+
+.header-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 60px;
+    margin-left: 0.3rem;
+    margin-right: 0.3rem;
+}
+
+.header-profile-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid #e0f7fa;
+}
+
+.user-name {
+    font-weight: 500;
+    font-size: 0.98rem;
+    margin-top: 3px;
+    color: #fff !important; /* texte blanc pour le header */
+    text-align: center;
+    width: 100%;
+    line-height: 1;
+}
+
+@media (max-width: 767px) {
+    .header-content {
+        gap: 0.4rem;
+        padding: 0 0.2rem;
+    }
+    .header-logo-title {
+        gap: 0.3rem;
+        margin-left: 0.2rem;
+        margin-right: 0.2rem;
+    }
+    .header-title {
+        font-size: 1.02rem;
+    }
+    .header-profile-img {
+        width: 30px;
+        height: 30px;
+    }
+    .user-name {
+        font-size: 0.89rem;
+    }
+    .header-profile {
+        margin-left: 0.15rem;
+        margin-right: 0.15rem;
+    }
+}
+
+.tagline {
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: .85;
+    color: #fff !important; /* texte blanc pour la tagline dans le header */
+    margin-bottom: 0;
+}
+
+/* Couleur texte nav (chat livre, etc.) */
+.nav-pills .nav-link,
+.nav-pills .nav-link i {
+    color: #21507A !important;
+    font-weight: 600;
+}
+.nav-pills .nav-link.active, .nav-pills .nav-link:hover, .nav-pills .nav-link:focus {
+    background: #e7f1ff !important;
+    color: #21507A !important;
+}
+
+/* Ajout si bouton déconnexion à harmoniser */
+.btn-outline-danger {
+    border-color: #21507A !important;
+    color: #21507A !important;
+    background: #fff !important;
+}
+.btn-outline-danger:hover, .btn-outline-danger:focus {
+    background: #21507A !important;
+    color: #fff !important;
+}
+
+/* Thème général */
+.theme-box.card {
+    transition: box-shadow .2s, transform .2s;
+    border-radius: 1rem;
+    border: 1px solid #e3e3e3;
+    background: #f8fafb;
+}
+.theme-box.card:hover {
+    box-shadow: 0 6px 20px rgba(33,80,122,0.13);
+    background: #e7f1ff;
+    transform: translateY(-4px) scale(1.04);
+}
+.theme-box .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+}
+
+.carousel-inner {
+    text-align: center;
+}
+.carousel-item img {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Multi-carousel: for 4 items per slide on desktop, 2 per slide on small screens */
+.multi-carousel .carousel-inner .row {
+    justify-content: center;
+    align-items: stretch;
+}
+
+.multi-carousel .carousel-inner .col-12 {
+    margin-bottom: 12px;
+}
+
+@media (min-width: 992px) {
+    .multi-carousel .carousel-inner .col-md-3 {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+}
+
+/* 2 slides par ligne sur petit écran */
+@media (max-width: 991.98px) {
+    .multi-carousel .carousel-inner .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 767px) {
+    .carousel-item img {
+        width: 120px !important;
+        height: 150px !important;
+    }
+    .theme-box .card-body {
+        min-height: 80px;
+    }
+}
+
+/* Barre de recherche centrée sous header */
+.search-bar-section {
+    margin-bottom: 2rem;
+}
+.input-group > .form-control-lg, .input-group > .form-select-lg, .input-group > .btn-lg {
+    font-size: 1.25rem;
+    border-radius: .5rem;
+}
+
+/* Sidebar et filtres */
+.sidebar-filtres {
+    min-height: 220px;
+}
+.theme-filter-box.card {
+    border: 1px solid #e3e3e3;
+    border-radius: 0.8rem;
+    background: #f8fafb;
+    font-size: 0.95em;
+    padding: .4rem .7rem;
+    transition: box-shadow .2s, background .2s, transform .2s;
+    cursor: pointer;
+}
+.theme-filter-box.card:hover, .theme-filter-box.card.active {
+    background: #e7f1ff;
+    box-shadow: 0 2px 10px rgba(33,80,122,0.13);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* Bouton retour accueil flottant */
+.btn-floating-home {
+    position: fixed;
+    right: 2.2rem;
+    bottom: 2.2rem;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(33,80,122,0.18);
+    font-size: 1.3em;
+    padding: 0;
+}
+.btn-floating-home:hover {
+    background: #21507A;
+    color: #fff;
+}
+
+@media (max-width: 767px) {
+    .sidebar-filtres {
+        min-height: unset;
+        margin-bottom: 1.5rem;
+    }
+    .btn-floating-home {
+        right: 1.1rem;
+        bottom: 1.1rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1em;
+    }
+}
+
+/* Pied de page avec fond dégradé bleu/vert/or */
+footer.bg-light {
+    background: linear-gradient(90deg, #e0f7fa 0%, #e0ffe6 50%, #fff4e0 100%);
+    border-top: 1px solid #e3e3e3;
+}
+
+/* Pour un texte plus lisible sur le fond, si besoin */
+footer.bg-light h5,
+footer.bg-light p,
+footer.bg-light a,
+footer.bg-light ul li {
+    color: #21507A !important;
+}
+footer.bg-light .fab {
+    color: #21507A !important;
+}
+footer.bg-light .fab:hover {
+    color: #388e3c !important; /* vert un peu plus foncé au hover */
+}
+
+/* ENLEVER LES SOULIGNEMENTS BLEUS SUR TOUS LES LIENS */
+a,
+a:visited,
+a:active {
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: inherit;
+}
+
+a:hover,
+a:focus {
+    text-decoration: underline;
+    color: #21507A;
+    box-shadow: none !important;
+    outline: none !important;
+}

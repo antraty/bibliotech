@@ -1,0 +1,23 @@
+{% load static %}
+
+<form method="get" action="">
+    <select name="genre">
+        <option value="">-- Tous les genres --</option>
+        {% for g in genres %}
+            <option value="{{ g.id }}">{{ g.type }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="q" placeholder="Recherche..." value="{{ request.GET.q }}">
+    <button type="submit">Filtrer</button>
+</form>
+
+<hr>
+
+{% for article in articles %}
+    <h3>{{ article.titre }}</h3>
+    <p>{{ article.genre }} - {{ article.source }}</p>
+    <p>{{ article.contenu|truncatewords:20 }}</p>
+{% empty %}
+    <p>Aucun article trouvé.</p>
+{% endfor %}

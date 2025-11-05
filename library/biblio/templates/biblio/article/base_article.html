@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles - Bibliothèque Numérique Malagasy</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div><img src="{% static 'logo/logo_3.png' %}" alt="logo_biblio-tech" class="img_logo"></div>
+        <div class="header-content">
+            <h1>Bibliothèque Numérique Malagasy</h1>
+            <p class="tagline">Lire, apprendre, réver..., ne pas gacher la journée.</p>
+        </div>
+    </header>
+    
+    <div class="search-bar-container"> {# Using the new class for styling #}
+        <form method="get" action="{% url 'article_views' %}" class="search-form">
+            <div class="search-filter-group">
+                <select name="genre" id="id_genre" class="genre-select"> {# Name the select field "genre" and set an ID #}
+                    <option value="">Toutes les catégories</option> {# Option to view all categories #}
+                    {% for g in genres %} {# Iterate directly over genres passed from context #}
+                        <option value="{{ g.id }}" {% if request.GET.genre|stringformat:"s" == g.id|stringformat:"s" %}selected{% endif %}>
+                            {{ g.type }} {# Display the genre type, not article.genre #}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="search-input-group">
+                <input type="text" name="q" placeholder="Rechercher mot-clé..." value="{{ request.GET.q|default:'' }}"> {# Name the input "q" #}
+                <button type="submit" class="search-button"><i class="fas fa-search"></i></button>
+            </div>
+            <a href="{% url 'article_views' %}" class="reset-button">Réinitialiser</a> {# Reset button #}
+        </form>
+    </div>
+
+    <div class="articles-layout">
+        <aside class="articles-sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fas fa-newspaper"></i> Catégories d'articles</h3>
+                
+            </div>
+            <a href="{% url 'home' %}" class="sidebar-home">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+        </aside>
+
+        <main class="articles-main">
+            <section class="filtered-articles-results">
+                <h2><i class="fas fa-search"></i> Résultats de la recherche</h2>
+                <div class="articles-grid">
+                    {% for article in articles %} 
+                    <article class="article-item"> {# Changed from featured-item for general display #}
+                        <a href="#"> {# Link to article detail page if you have one #}
+                            {% if article.image %}
+                                <img src="{{ article.image.url }}" alt="{{ article.titre }}">
+                            {% else %}
+                                <img src="{% static 'images/default_article.png' %}" alt="Image par défaut"> {# Provide a default image #}
+                            {% endif %}
+                            <div class="article-item-content">
+                                <span class="article-category">{{ article.genre.type|default:"Non classifié" }}</span> {# Access genre type correctly #}
+                                <h3>{{ article.titre }}</h3> {# Display article title #}
+                                <p class="article-excerpt">{{ article.contenu|truncatechars:150 }}</p> {# Truncate content for excerpt #}
+                                <div class="article-meta">
+                                    <span><i class="far fa-newspaper"></i> {{ article.source|default:"Source inconnue" }}</span>
+                                    <span><i class="far fa-clock"></i> {{ article.date_ajout|date:"d M Y" }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                    {% empty %}
+                    <p class="no-results">Aucun article ne correspond à votre recherche ou à vos filtres.</p>
+                    {% endfor %}
+                </div>
+            </section>
+            
+            <section class="article-categories">
+                <h2><i class="fas fa-folder-open"></i> Explorer par catégorie</h2>
+                <div class="category-grid">
+                    {% for g in genres %} {# Loop through genres here too #}
+                        <a href="{% url 'article_views' %}?genre={{ g.id }}" class="category-box {{ g.type|lower }}"> {# Add dynamic class for styling #}
+                            <i class="fas fa-tag"></i> {# You might need a mapping for specific icons #}
+                            <span>{{ g.type }}</span>
+                        </a>
+                    {% endfor %}
+                    {# Example for existing static categories (you can remove if dynamically generated) #}
+                    </div>
+            </section>
+
+            <section class="discover-articles">
+                <h2><i class="fas fa-compass"></i> À découvrir</h2>
+                <div class="discover-slider">
+                    <div class="slider-container">
+                        <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                        <div class="slider">
+                            <div class="slide">
+                                <article class="discover-item">
+                                    <a href="#">
+                                        <img src="https://via.placeholder.com/300x200?text=Découverte+1" alt="Article découverte">
+                                        <div class="discover-content">
+                                            <h3>Interview exclusive du ministre</h3>
+                                            <p>Le ministre de l'Économie répond à nos questions sur les réformes à venir...</p>
+                                        </div>
+                                    </a>
+                                </article>
+                            </div>
+                            <div class="slide">
+                                <article class="discover-item">
+                                    <a href="#">
+                                        <img src="https://via.placeholder.com/300x200?text=Découverte+2" alt="Article découverte">
+                                        <div class="discover-content">
+                                            <h3>Nouveaux investissements étrangers</h3>
+                                            <p>Les discussions sur les projets d'investissement ont progressé...</p>
+                                        </div>
+                                    </a>
+                                </article>
+                            </div>
+                            <div class="slide">
+                                <article class="discover-item">
+                                    <a href="#">
+                                        <img src="https://via.placeholder.com/300x200?text=Découverte+3" alt="Article découverte">
+                                        <div class="discover-content">
+                                            <h3>Avancées technologiques à Madagascar</h3>
+                                            <p>Un nouveau centre d'innovation ouvre ses portes...</p>
+                                        </div>
+                                    </a>
+                                </article>
+                            </div>
+                        </div>
+                        <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <a href="{% url 'home' %}" class="home-button">
+        <i class="fas fa-arrow-left"></i> Accueil
+    </a>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>À propos</h3>
+                <p>La Bibliothèque Numérique Malagasy a pour mission de rendre la lecture accessible à tous à travers Madagascar.</p>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> contact@bibliomada.mg</p>
+                <p><i class="fas fa-phone"></i> +261 34 00 000 00</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Devenir partenaire</a></li>
+                    <li><a href="#">Faire un don</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bibliothèque Numérique Malagasy. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <script src="{% static 'js/slider.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* ======= MES LECTURES & ECOUTES EN ATTENTE ======= */
+
+.en-attente-section {
+    max-width: 950px;
+    margin: 2.5rem auto 2rem auto;
+    background: #fafdff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px rgba(48,107,149,0.08);
+    padding: 2.2rem 2rem 2rem 2rem;
+}
+
+.en-attente-section h2 {
+    font-size: 1.5rem;
+    color: #265485;
+    font-weight: 800;
+    margin-bottom: 1.7rem;
+    letter-spacing: -1px;
+}
+
+.liste {
+    display: flex;
+    overflow-x: auto;
+    list-style: none;
+    padding: 0;
+    gap: 20px;
+    margin-bottom: 30px;
+    scrollbar-width: thin;
+    scrollbar-color: #306B95 #fafdff;
+}
+
+.liste li {
+    min-width: 170px;
+    background-color: #e6f0fa;
+    border-radius: 13px;
+    box-shadow: 0 2px 10px rgba(48,107,149,0.08);
+    text-align: center;
+    padding: 18px 12px 16px 12px;
+    transition: box-shadow 0.19s, background 0.18s, transform 0.18s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+.liste li:hover {
+    background: #d4e2f1;
+    box-shadow: 0 4px 18px rgba(48,107,149,0.13);
+    transform: translateY(-1px) scale(1.025);
+}
+.liste a {
+    text-decoration: none;
+    color: #265485;
+    display: block;
+    margin-bottom: 0.7rem;
+}
+.liste strong {
+    font-size: 1.08em;
+    color: #21507A;
+    font-weight: 600;
+}
+.liste span {
+    font-size: 0.86em;
+    color: #7f8c8d;
+}
+
+.liste img {
+    border-radius: 8px;
+    width: 110px;
+    height: 140px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 7px rgba(48,107,149,0.09);
+}
+
+/* ====== BTN-SUPPRIMER TRÈS DISCRET ====== */
+.btn-supprimer {
+    background: none;
+    color: #b6b6b6;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-size: 0.78em;
+    font-weight: 400;
+    transition: color 0.15s, background 0.18s, box-shadow 0.13s;
+    box-shadow: none;
+    opacity: 0.5;
+    outline: none;
+    text-decoration: underline dotted;
+}
+.btn-supprimer:hover, .btn-supprimer:focus {
+    background: #f8e7d5;
+    color: #e67e22;
+    opacity: 0.9;
+    text-decoration: underline solid;
+}
+
+.message {
+    margin-top: 8px;
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 0.98em;
+}
+
+@media (max-width: 900px) {
+    .en-attente-section {
+        padding: 1.1rem 0.5rem 1.1rem 0.5rem;
+    }
+    .liste img { width: 78px; height: 105px; }
+    .liste li { min-width: 110px; padding: 13px 5px 8px 5px;}
+}
+
+@media (max-width: 600px) {
+    .en-attente-section { padding: 0.5rem 0.01rem; }
+    .en-attente-section h2 { font-size: 1.12rem; }
+    .liste { gap: 8px; }
+    .liste img { width: 55px; height: 74px; }
+    .liste li { min-width: 85px; padding: 5px 1px 6px 1px;}
+    .btn-supprimer { font-size: 0.7em; padding: 2px 5px;}
+}
+
+/* Accueil flottant */
+.home-button {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    background-color: #3498db;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(48,107,149,0.13);
+    transition: background 0.2s, transform 0.2s;
+    font-size: 1.1rem;
+}
+.home-button:hover {
+    background-color: #264f73;
+    transform: scale(1.08);
+}
+.home-button i { font-size: 1.2rem; }

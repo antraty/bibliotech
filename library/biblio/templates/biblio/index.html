@@ -1,0 +1,254 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/custom_bootstrap.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque Numérique Malagasy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    {% include 'biblio/header.html' %}
+    <!-- Boîte modale pour connexion requise -->
+    <div id="loginRequiredModal" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <p>Veuillez vous connecter pour accéder à cette fonctionnalité.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'connexion' %}" class="btn btn-primary no-login-modal">Se connecter</a>
+                        <button id="loginRequiredCancel" class="btn btn-outline-secondary">Plus tard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container my-4">
+        {% if user.is_authenticated %}
+        <!-- Section récemment lu -->
+        <section class="recently-read mb-5">
+            <div class="d-flex align-items-center mb-3">
+                <h2 class="me-2"><i class="far fa-clock"></i> Lu récemment</h2>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+                {% for historique in historiques %}
+                <div class="col d-flex justify-content-center mb-2">
+                    {% if historique.livre %}
+                    <a href="{% url 'detail_livre' historique.livre.id %}">
+                        <img src="{{ historique.livre.image.url }}" class="rounded shadow" style="width: 120px; height: 160px; object-fit: cover;" alt="{{ historique.livre.titre }}">
+                        <p class="mt-2 text-center mb-0" style="font-size:0.98rem">{{ historique.livre.titre }}</p>
+                    </a>
+                    {% elif historique.podcast %}
+                    <a href="{% url 'detail_audio' historique.podcast.id %}">
+                        <img src="{{ historique.podcast.image.url }}" class="rounded shadow" style="width: 120px; height: 160px; object-fit: cover;" alt="{{ historique.podcast.titre }}">
+                        <p class="mt-2 text-center mb-0" style="font-size:0.98rem"><i class="fas fa-headphones"></i> {{ historique.podcast.titre }}</p>
+                    </a>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p>Aucune activité récente.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Section articles à la une -->
+        <section class="news-articles mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-3"><i class="far fa-newspaper"></i> Les articles à la une du jour</h2>
+                <a href="{% url 'liste_article' %}" class="btn btn-outline-primary">Voir plus</a>
+            </div>
+            <div id="article-slider" class="carousel slide multi-carousel" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        {% for article in article_object %}
+        {% if forloop.counter0|divisibleby:4 %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="row">
+        {% endif %}
+                <div class="col-12 col-md-3 d-flex justify-content-center mb-2">
+                    <a href="{% url 'detail_article' article.id %}" class="no-login-modal">
+                        <img src="{{ article.image.url }}" class="rounded shadow" style="width: 220px; height: 150px; object-fit: cover;" alt="annonce">
+                        <p class="mt-2 text-center">{{ article.titre|truncatewords:7 }}</p>
+                        <p class="text-muted text-center">{{ article.source }}</p>
+                    </a>
+                </div>
+        {% if forloop.counter|divisibleby:4 or forloop.last %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#article-slider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#article-slider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+        </section>
+
+        <!-- Section livres populaires -->
+        <section class="popular-books mb-5">
+             <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-3"><i class="far fa-star"></i> Explorer les livres les plus populaires en ce moment</h2>
+                <a href="{% url 'liste_livres' %}" class="btn btn-outline-primary">Voir plus</a>
+            </div>
+            <div id="popular-slider" class="carousel slide multi-carousel" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    {% for livre in livre_object %}
+                    {% if forloop.counter0|divisibleby:4 %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <div class="row">
+                    {% endif %}
+                            <div class="col-12 col-md-3 d-flex justify-content-center mb-2">
+                                <a href="{% url 'detail_livre' livre.id %}">
+                                    <img src="{{ livre.image.url }}" class="rounded shadow" style="width: 160px; height: 220px; object-fit: cover;" alt="Livre">
+                                    <p class="mt-2 text-center">{{ livre.titre }}</p>
+                                    <p class="text-muted text-center">{{ livre.genre }}</p>
+                                </a>
+                            </div>
+                    {% if forloop.counter|divisibleby:4 or forloop.last %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#popular-slider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#popular-slider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section Thématiques -->
+        <section class="all-themes mb-5">
+                <h2 class="mb-3"><i class="fas fa-list-ul"></i> Toutes les thématiques</h2>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+                {% for genre in genres %}
+                <div class="col">
+                    <a href="{% url 'livres_par_genre' genre.id %}" class="card theme-box h-100 text-center text-decoration-none text-dark shadow-sm">
+                        <div class="card-body">
+                            {% if genre.type == "Enfance et Jeunesse" %}
+                                <i class="fas fa-child fa-2x mb-2"></i>
+                            {% elif genre.type == "Scolaire et pédagogique" %}
+                                <i class="fas fa-school fa-2x mb-2"></i>
+                            {% elif genre.type == "Art de Vivre et Bien-être" %}
+                                <i class="fas fa-spa fa-2x mb-2"></i>
+                            {% elif genre.type == "Loisirs, Nature, Voyages, Histoire" %}
+                                <i class="fas fa-mountain fa-2x mb-2"></i>
+                            {% elif genre.type == "Malagasy" %}
+                                <i class="fas fa-globe-africa fa-2x mb-2"></i>
+                            {% elif genre.type == "Littérature et Romans" %}
+                                <i class="fas fa-book-open fa-2x mb-2"></i>
+                            {% elif genre.type == "Apprentissage et Tutoriels" %}
+                                <i class="fas fa-graduation-cap fa-2x mb-2"></i>
+                            {% else %}
+                                <i class="fas fa-book fa-2x mb-2"></i>
+                            {% endif %}
+                            <div><span>{{ genre.type }}</span></div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+                <div class="col">
+                    <a href="{% url 'liste_article' %}" class="card theme-box h-100 text-center text-decoration-none text-dark shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-newspaper fa-2x mb-2"></i>
+                            <div><span>Articles de journaux</span></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section livres audio -->
+        <section class="audiobooks mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2><i class="fas fa-headphones"></i> Livre audio à écouter</h2>
+                <a href="{% url 'liste_audio' %}" class="btn btn-outline-primary">Voir plus</a>
+            </div>
+            <div id="audio-slider" class="carousel slide multi-carousel" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    {% for podcast in podcast_object|slice:":24" %}
+                    {% if forloop.counter0|divisibleby:4 %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <div class="row">
+                    {% endif %}
+                            <div class="col-12 col-md-3 d-flex justify-content-center mb-2">
+                                <a href="{% url 'detail_audio' podcast.id %}">
+                                    <img src="{{podcast.image.url}}" class="rounded shadow" style="width: 160px; height: 220px; object-fit: cover;" alt="Audio Livre 1" />
+                                    <p class="mt-2 text-center"><i class="fas fa-headphones"></i> {{podcast.titre}}</p>
+                                </a>
+                            </div>
+                    {% if forloop.counter|divisibleby:4 or forloop.last %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#audio-slider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#audio-slider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    {% include 'biblio/footer.html' %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal Bootstrap
+            const loginRequiredModal = document.getElementById('loginRequiredModal');
+            const loginCancelBtn = document.getElementById('loginRequiredCancel');
+            let bsModal = null;
+            if (loginRequiredModal) {
+                bsModal = new bootstrap.Modal(loginRequiredModal, {});
+            }
+            function showLoginRequiredModal(event) {
+                if (bsModal) { bsModal.show(); }
+            }
+            function hideLoginRequiredModal() {
+                if (bsModal) { bsModal.hide(); }
+            }
+            if (loginCancelBtn) {
+                loginCancelBtn.addEventListener('click', function(e){
+                    e.preventDefault();
+                    hideLoginRequiredModal();
+                });
+            }
+            // Si l'utilisateur n'est pas connecté
+            {% if not user.is_authenticated %}
+                document.body.addEventListener('click', function(event) {
+                    // Exclure les liens/articles/boutons marqués
+                    if (
+                        event.target.closest('.no-login-modal') ||
+                        event.target.closest('.auth-btn')
+                    ) {
+                        return;
+                    }
+                    // Cibler liens ou boutons interactifs
+                    const clickable = event.target.closest('a, button, [data-href], [onclick]');
+                    if (clickable) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        showLoginRequiredModal(event);
+                    }
+                });
+            {% endif %}
+        });
+    </script>
+    <script src="{% static 'js/index.js' %}"></script>
+</body>
+</html>

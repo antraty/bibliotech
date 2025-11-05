@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Articles - Bibliothèque Numérique Malagasy</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+    <header>
+        <div><img src="{% static 'logo/logo_3.png' %}" alt="logo_biblio-tech" class="img_logo"></div>
+        <div class="header-content">
+            <h1>Bibliothèque Numérique Malagasy</h1>
+            <p class="tagline">Lire, apprendre, réver..., ne pas gacher la journée.</p>
+        </div>
+    </header>
+
+    <main class="articles-page">
+
+        <!-- Barre de recherche -->
+        <section class="search-filter">
+            <form method="get" action="{% url 'liste_article' %}">
+                <select name="genre">
+                    <option value="" {% if not request.GET.genre %}selected{% endif %}>Tous</option>
+                    {% for g in genres %}
+                        <option value="{{ g.id }}" {% if request.GET.genre == g.id|stringformat:"s" %}selected{% endif %}>{{ g.type }}</option>
+                    {% endfor %}
+                </select>
+
+                <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Rechercher un mot-clé..." />
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </section>
+
+        <!-- Filtrage par genres (Sidebar ou barre) -->
+        <section class="filter-group">
+            <a href="{% url 'liste_article' %}" {% if not request.GET.genre %}class="active"{% endif %}>Tous</a>
+            {% for genre in genres %}
+                <a href="{% url 'article_par_genre' genre.id %}" {% if request.GET.genre == genre.id|stringformat:"s" %}class="active"{% endif %}>{{ genre.type }}</a>
+            {% endfor %}
+        </section>
+
+        <!-- Liste des articles -->
+        <section class="articles-list">
+            {% if articles %}
+                {% for article in articles %}
+                    <article class="featured-item">
+                        <a href="#">
+                            {% if article.image %}
+                                <img src="{{ article.image.url }}" alt="{{ article.titre }}" />
+                            {% else %}
+                                <img src="{% static 'images/default-article.png' %}" alt="Pas d'image" />
+                            {% endif %}
+                            <div class="featured-content">
+                                <span class="article-category">{{ article.genre_article.type }}</span>
+                                <h3>{{ article.titre }}</h3>
+                                <p class="article-excerpt">{{ article.contenu|truncatewords:30 }}</p>
+                                <div class="article-meta">
+                                    <span><i class="far fa-newspaper"></i> {{ article.source }}</span>
+                                    <span><i class="far fa-clock"></i> {{ article.date_ajout|date:"d/m/Y" }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>Aucun article trouvé.</p>
+            {% endif %}
+        </section>
+
+        <!-- Pagination (optionnel, selon si ta view envoie 'page_obj') -->
+        {% if page_obj %}
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Précédent</a>
+                {% endif %}
+                <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Suivant</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+
+    </main>
+
+    <a href="{% url 'home' %}" class="home-button">
+        <i class="fas fa-arrow-left"></i> Accueil
+    </a>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>À propos</h3>
+                <p>La Bibliothèque Numérique Malagasy a pour mission de rendre la lecture accessible à tous à travers Madagascar.</p>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> contact@bibliomada.mg</p>
+                <p><i class="fas fa-phone"></i> +261 34 00 000 00</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Devenir partenaire</a></li>
+                    <li><a href="#">Faire un don</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bibliothèque Numérique Malagasy. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

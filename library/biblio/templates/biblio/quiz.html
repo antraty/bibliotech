@@ -1,0 +1,151 @@
+{% load static %}
+{% load quiz_extras %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Culture Malgache</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/liste_custom.css' %}">
+  <style>
+    .best-score-box {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1055;
+      min-width: 200px;
+      max-width: 300px;
+    }
+    .global-score-box {
+      position: fixed;
+      top: 6rem;
+      right: 1rem;
+      z-index: 1055;
+      min-width: 200px;
+      max-width: 300px;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Boîte meilleur score perso -->
+  <div class="alert alert-warning best-score-box shadow-sm text-center">
+    🏆 Meilleur score : <b>{{ best_score }}</b>
+  </div>
+  <!-- Boîte tous les meilleurs scores -->
+  <div class="alert alert-primary global-score-box shadow-sm text-center">
+    <div><b>🏅 Classement des utilisateurs</b></div>
+    <div>
+      {% for s in all_user_scores %}
+        <div{% if s.user.username == request.user.username %} style="font-weight:bold;color:#0d6efd;"{% endif %}>
+          {{ s.user.username }} : <b>{{ s.best_score }}</b>
+        </div>
+      {% empty %}
+        <div>Aucun score enregistré.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="container py-5">
+    <h1 class="text-center mb-4">Quiz Culture Malgache</h1>
+    <form method="post" id="quizForm">
+      {% csrf_token %}
+      <input type="hidden" name="question_ids" value="{{ question_ids }}">
+      {% for question in questions %}
+        <div class="question mb-4 p-3 bg-white rounded shadow-sm">
+          <p><strong>Q{{ forloop.counter }}.</strong> {{ question.texte }}</p>
+          {% for choix in question.choix.all %}
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     name="q{{ question.id }}"
+                     id="q{{ question.id }}_{{ choix.id }}"
+                     value="{{ choix.id }}"
+                     {% if correction and user_answers and choix.id == user_answers|get_item:question.id %}checked{% endif %}
+                     {% if correction %}disabled{% endif %}
+              >
+              <label class="form-check-label" for="q{{ question.id }}_{{ choix.id }}">
+                {{ choix.texte }}
+              </label>
+            </div>
+          {% endfor %}
+
+          {% if correction and user_answers %}
+            {% if user_answers|get_item:question.id %}
+              {% with selected_id=user_answers|get_item:question.id %}
+                {% for choix in question.choix.all %}
+                  {% if choix.id == selected_id %}
+                    {% if choix.est_correct %}
+                      <div class="text-success mt-2">✅ Bonne réponse</div>
+                    {% else %}
+                      <div class="text-danger mt-2">❌ Mauvaise réponse. Bonne réponse : <strong>
+                        {% for c in question.choix.all %}{% if c.est_correct %}{{ c.texte }}{% endif %}{% endfor %}
+                      </strong></div>
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              {% endwith %}
+            {% else %}
+              <div class="text-warning mt-2">⚠️ Aucune réponse sélectionnée. Bonne réponse : <strong>
+                {% for c in question.choix.all %}{% if c.est_correct %}{{ c.texte }}{% endif %}{% endfor %}
+              </strong></div>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="text-center mt-4">
+        {% if not correction %}
+          <button type="submit" class="btn btn-success">Soumettre</button>
+        {% else %}
+          <a href="{% url 'quiz' %}" class="btn btn-secondary mt-3">Recommencer le quiz</a>
+        {% endif %}
+      </div>
+      {% if correction %}
+        <div class="alert alert-info d-inline-block px-4 py-3 mt-3 shadow-sm"><b>Votre score : {{ score }} / {{ total }}</b></div>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Modal Bootstrap pour afficher le score après soumission -->
+  <div class="modal fade" id="scoreModal" tabindex="-1" aria-labelledby="scoreModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header">
+          <h5 class="modal-title w-100" id="scoreModalLabel">Résultat du Quiz</h5>
+        </div>
+        <div class="modal-body">
+          <div class="fs-3 mb-3">Votre score : <b>{{ score }}</b> / {{ total }}</div>
+          <div class="d-grid gap-2">
+            <form method="post" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" name="restart" class="btn btn-secondary">Recommencer</button>
+            </form>
+            <form method="post" style="display:inline;">
+              {% csrf_token %}
+              <input type="hidden" name="question_ids" value="{{ question_ids }}">
+              {% for q in questions %}
+                <input type="hidden" name="q{{ q.id }}" value="{{ user_answers|get_item:q.id }}">
+              {% endfor %}
+              <button type="submit" name="show_correction" class="btn btn-primary">Voir la correction</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if show_score_modal %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function(){
+      var scoreModal = new bootstrap.Modal(document.getElementById('scoreModal'));
+      scoreModal.show();
+    });
+  </script>
+  {% endif %}
+
+   <a href="{% url 'home' %}" class="home-button"><i class="fas fa-arrow-left"></i> Accueil</a>
+</body>
+</html>
